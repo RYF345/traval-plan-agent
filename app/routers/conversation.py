@@ -34,4 +34,6 @@ def list_messages(
     user_id: str = Depends(current_user_id),
     db: Session = Depends(get_db),
 ):
-    return ApiResult.ok(conversation_service.page_messages(db, conversationId, page, size))
+    return ApiResult.ok(
+        conversation_service.page_messages(db, user_id, conversationId, page, size)
+    )

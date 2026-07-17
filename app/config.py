@@ -23,7 +23,16 @@ class Settings(BaseSettings):
     auth_algorithm: str = "HS256"
     auth_expire_minutes: int = 10080
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    llm_provider: str = "zhipu"
+    llm_api_key: str = ""
+    llm_base_url: str = "https://open.bigmodel.cn/api/paas/v4"
+    llm_model: str = "glm-4-flash"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     @property
     def mysql_url(self) -> URL:

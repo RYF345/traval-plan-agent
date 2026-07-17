@@ -40,6 +40,9 @@ C:\Users\ryl32\Downloads\zhixing_travel\zhixing_travel
 - 第 2 课：连接真实 MySQL，Redis 等待密码
 - 第 3 课第一部分：SQLAlchemy 表结构和 Repository
 - 第 4 课第一部分：密码哈希和 JWT
+- 第 5 课第一部分：会话和消息落库
+- 第 6 课第一部分：聊天流程骨架
+- 第 7 课第一部分：接入可切换的大模型 API 客户端
 
 第 2 课会接入你本机 Docker 里的真实 MySQL 和 Redis。预备说明见：
 
@@ -47,6 +50,9 @@ C:\Users\ryl32\Downloads\zhixing_travel\zhixing_travel
 docs/02_database_setup.md
 docs/03_sqlalchemy_models.md
 docs/04_password_jwt.md
+docs/05_conversation_messages.md
+docs/06_chat_pipeline.md
+docs/07_llm_client.md
 ```
 
 你现在可以先只理解三个对应关系：

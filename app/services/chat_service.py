@@ -1,10 +1,28 @@
 from collections.abc import AsyncIterator
 
+from sqlalchemy.orm import Session
 
-async def stream_chat(user_id: str, session_id: str, prompt: str) -> AsyncIterator[str]:
-    yield f"收到你的旅行问题：{prompt}\n"
-    yield "下一步会把这里接到真实的大模型、RAG 和旅行规划 Agent。\n"
+from app import repositories
+from app.chat_pipeline import travel_chat_pipeline
+
+
+async def stream_chat(
+    db: Session,
+    user_id: str,
+    session_id: str,
+    prompt: str,
+) -> AsyncIterator[str]:
+    conversation = repositories.get_conversation(db, user_id, session_id)
+    if not conversation:
+        yield "Conversation does not exist. Please create one first.\n"
+        return
+
+    repositories.add_message(db, session_id, "user", prompt)
+    state = travel_chat_pipeline.run(session_id, prompt)
+    repositories.add_message(db, session_id, "assistant", state.output)
+
+    yield state.output
 
 
 async def normal_stream_chat(session_id: str, prompt: str) -> AsyncIterator[str]:
-    yield f"普通对话测试：{prompt}\n"
+    yield f"Normal chat test: {prompt}\n"

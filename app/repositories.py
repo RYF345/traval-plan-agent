@@ -33,7 +33,37 @@ def add_conversation(db: Session, user_id: str, title: str = "新会话") -> mod
     return conversation
 
 
-def page_messages(db: Session, conversation_id: str, page: int, size: int) -> dict:
+def get_conversation(db: Session, user_id: str, conversation_id: str) -> models.Conversation | None:
+    return db.scalar(
+        select(models.Conversation).where(
+            models.Conversation.id == conversation_id,
+            models.Conversation.user_id == user_id,
+        )
+    )
+
+
+def add_message(
+    db: Session,
+    conversation_id: str,
+    role: str,
+    content: str,
+) -> models.Message:
+    message = models.Message(
+        conversation_id=conversation_id,
+        role=role,
+        content=content,
+    )
+    db.add(message)
+    db.commit()
+    db.refresh(message)
+    return message
+
+
+def page_messages(db: Session, user_id: str, conversation_id: str, page: int, size: int) -> dict:
+    conversation = get_conversation(db, user_id, conversation_id)
+    if not conversation:
+        raise ValueError("会话不存在")
+
     total = db.scalar(
         select(func.count())
         .select_from(models.Message)

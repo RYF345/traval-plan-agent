@@ -13,8 +13,15 @@ class ConversationService:
         conversation = repositories.add_conversation(db, user_id)
         return ConversationListResp(id=conversation.id, title=conversation.title)
 
-    def page_messages(self, db: Session, conversation_id: str, page: int, size: int) -> dict:
-        result = repositories.page_messages(db, conversation_id, page, size)
+    def page_messages(
+        self,
+        db: Session,
+        user_id: str,
+        conversation_id: str,
+        page: int,
+        size: int,
+    ) -> dict:
+        result = repositories.page_messages(db, user_id, conversation_id, page, size)
         result["records"] = [
             Message(
                 id=item.id,

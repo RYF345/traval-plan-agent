@@ -91,11 +91,16 @@ zhixing_travel_python_course
 |   `-- 02_database_setup.md
 |   `-- 03_sqlalchemy_models.md
 |   `-- 04_password_jwt.md
+|   `-- 05_conversation_messages.md
+|   `-- 06_chat_pipeline.md
+|   `-- 07_llm_client.md
 |-- scripts
 |   `-- check_services.py
 |   `-- init_database.py
 |   `-- init_tables.py
 |   `-- check_auth_flow.py
+|   `-- check_message_flow.py
+|   `-- check_llm.py
 |-- .env.example
 |-- COURSE_PLAN.md
 |-- README_LEARNING.md
